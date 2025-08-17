@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página de Destino - Pedido e Carrinho</title>
+    <link rel="stylesheet" href="cadastros.css" />
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 20px;
+      }
+      #dados-recebidos {
+        background-color: #f4f4f4;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 500px;
+        margin: 20px auto;
+      }
+      h2 {
+        color: #007bff;
+      }
+      p {
+        margin: 5px 0;
+      }
+      h1 {
+        margin: 5px 0;
+        text-align: center;
+        color: red;
+      }
+
+      /* Estilo do carrinho */
+      .cart {
+        background: #f4f4f4;
+        padding: 20px;
+        border-radius: 8px;
+        max-width: 500px;
+        margin: 20px auto;
+      }
+      .cart-summary {
+        margin-top: 20px;
+        padding: 10px;
+        background: #fff;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .total-price {
+        display: flex;
+        justify-content: space-between;
+        font-size: 18px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pedido Recebido</h1>
+
+    <!-- Dados do cliente -->
+    <div id="dados-recebidos">
+      <p>Aguardando informações...</p>
+    </div>
+
+    <!-- Carrinho -->
+    <section class="cart">
+      <h2>Seu Carrinho</h2>
+      <div class="cart-items">
+        <p>Nenhum item no carrinho.</p>
+      </div>
+      <div class="cart-summary">
+        <div class="total-price">
+          <span>Total:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Função para exibir os dados recebidos na página
+      function exibirDados() {
+        const url = new URL(window.location.href);
+        const parametros = url.searchParams;
+        const dadosDiv = document.getElementById("dados-recebidos");
+
+        // Limpa o conteúdo inicial
+        dadosDiv.innerHTML = "<h2>Informações Enviadas:</h2>";
+
+        // Array de nomes dos campos que esperamos receber
+        const nomesDosCampos = [
+          "nome",
+          "endereco",
+          "numero",
+          "bairro",
+          "cidade",
+          "telefone",
+          "ponto_de_referencia",
+        ];
+
+        if (parametros.toString() === "") {
+          dadosDiv.innerHTML += "<p>Nenhum dado foi recebido.</p>";
+        } else {
+          nomesDosCampos.forEach((nomeCampo) => {
+            const valor = parametros.get(nomeCampo);
+            if (valor) {
+              const nomeFormatado =
+                nomeCampo.charAt(0).toUpperCase() + nomeCampo.slice(1);
+              dadosDiv.innerHTML += `<p><strong>${nomeFormatado}:</strong> ${decodeURIComponent(
+                valor
+              )}</p>`;
+            }
+          });
+        }
+      }
+
+      // Executa ao carregar a página
+      window.onload = exibirDados;
+    </script>
+  </body>
+</html>
